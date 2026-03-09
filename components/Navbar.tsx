@@ -18,7 +18,7 @@ const Navbar = ({ isOpen, setIsOpen, scrollToSection }: NavbarProps) => {
           width={32}
           height={32}
           alt="logo"
-          className="bg-white rounded-md bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-white/50 bg-clip-text"
+          className="bg-white rounded-md bg-radial-[at_50%_75%] from-white via-blue-100 to-white/50 to-90% bg-clip-text"
         />
         <span className="text-sm font-semibold text-white">
           Smart Innosys Sdn Bhd

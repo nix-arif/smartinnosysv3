@@ -3,7 +3,7 @@ import React, { forwardRef } from "react";
 
 const Contact = () => {
   return (
-    <div className="mt-10 pt-20 p-8 pb-20 gap-16 sm:p-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#19305C] to-[#03122F]">
+    <div className="mt-10 pt-20 p-8 pb-20 gap-16 sm:p-20 bg-radial-[at_50%_75%] from-[#19305C] via-blue-800 to-[#03122F] to-90%">
       <div className="relative w-fit flex items-center justify-center px-5 py-1 mb-10">
         <div className="absolute inset-0 bg-white opacity-20 rounded-full" />
         <span className="text-sm font-semibold text-white">Contact Us</span>
