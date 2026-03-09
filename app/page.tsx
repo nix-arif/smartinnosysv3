@@ -6,28 +6,22 @@ import Navbar from "@/components/Navbar";
 import Product from "@/components/Product";
 import Team from "@/components/Team";
 import TimeLine from "@/components/TimeLine";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 export default function Home() {
-  const home = useRef(null);
-  const product = useRef(null);
-  const team = useRef(null);
-  const timeline = useRef(null);
-  const contact = useRef(null);
-
   const [isOpen, setIsOpen] = useState(false);
 
-  const scrollToSection = (ref: React.RefObject<HTMLElement>) => {
+  const scrollToSection = (ref: React.RefObject<HTMLElement | null>) => {
     setIsOpen(false);
-    window.scrollTo({
-      top: ref.current?.offsetTop,
+    ref.current?.scrollIntoView({
       behavior: "smooth",
+      block: "start",
     });
   };
 
   return (
-    <div className="">
-      <div className="p-8 pb-20 gap-16 sm:p-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#19305C] to-[#03122F]">
+    <div>
+      <div className="p-8 pb-20 gap-16 sm:p-20 bg-radial-[at_50%_75%] from-[#19305C] via-blue-800 to-[#03122F] to-90%">
         <div className="absolute top-72 left-40">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -54,24 +48,23 @@ export default function Home() {
             <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
           </svg>
         </div>
-        <main className="">
+
+        <main>
           <Navbar
-            home={home}
-            product={product}
-            team={team}
-            timeline={timeline}
-            contact={contact}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
             scrollToSection={scrollToSection}
           />
-          <HeroSection ref={contact} scrollToSection={scrollToSection} />
+
+          {/* FIX: guna home ref */}
+          <HeroSection />
         </main>
       </div>
-      <Product ref={product} />
-      <Team ref={team} />
-      <TimeLine ref={timeline} />
-      <Contact ref={contact} />
+
+      <Product />
+      <Team />
+      <TimeLine />
+      <Contact />
     </div>
   );
 }
